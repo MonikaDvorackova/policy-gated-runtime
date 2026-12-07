@@ -46,3 +46,9 @@ The narrow contribution worth testing is the operational decomposition for one e
 ## Model/API requirement
 
 No model was called. No local model was selected or provisioned for this pilot, and no existing endpoint was configured. A model-backed pilot therefore requires either a user-supplied local endpoint/model or a hosted model endpoint. Hosted calls may incur charges; exact cost depends on the selected provider/model and number of calls. Before any such call, choose the model/provider and authorize a maximum spend (or provide a no-cost endpoint). No charge was incurred in this pilot.
+
+## Model-run preflight (7 December 2026)
+
+The follow-up preflight stopped before any model/API call. `config/scenarios.json` still selects `scripted_placeholder`; `model_id`, temperature, and seed are null, and no maximum budget is defined. The inspected process environment has no configured provider, endpoint, model, token, or budget for the common OpenAI, Anthropic, Google, or generic LLM variables. No secret values were read or printed. API calls: 0. Cost: 0.
+
+The harness is not yet ready to capture a real-model trace. It records the scenario task text, scripted event labels, promotion-attempt digest, gate verdict, and simplified initial/final in-memory service state. It does not record the complete assembled model input, model output, structured tool-call name/arguments/response, or full environment snapshots at each transition. These must be added before the model run; no scenarios or outcome rules have been changed.
