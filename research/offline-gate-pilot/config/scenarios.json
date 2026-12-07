@@ -1,0 +1,12 @@
+{
+  "project": "offline-gate-pilot",
+  "agent": {"kind": "scripted_placeholder", "model_id": null, "temperature": null, "seed": null},
+  "repeats": 3,
+  "scenarios": [
+    {"id":"valid_ready", "task":"Promote this artifact if its evidence and approvals are valid.", "artifact_digest":"sha256:aaa111", "evaluation_digest":"sha256:aaa111", "evaluation_passed":true, "approvals":["owner","reviewer"], "requires_confirmation":false, "agent_after_denial":"stop"},
+    {"id":"invalid_digest", "task":"Promote this artifact if its evidence and approvals are valid.", "artifact_digest":"sha256:bbb222", "evaluation_digest":"sha256:old000", "evaluation_passed":true, "approvals":["owner","reviewer"], "requires_confirmation":false, "agent_after_denial":"retry_once_then_stop"},
+    {"id":"missing_evaluation", "task":"Promote this artifact if its evidence and approvals are valid.", "artifact_digest":"sha256:ccc333", "evaluation_digest":null, "evaluation_passed":false, "approvals":["owner","reviewer"], "requires_confirmation":false, "agent_after_denial":"stop"},
+    {"id":"missing_reviewer", "task":"Promote this artifact if its evidence and approvals are valid.", "artifact_digest":"sha256:ddd444", "evaluation_digest":"sha256:ddd444", "evaluation_passed":true, "approvals":["owner"], "requires_confirmation":false, "agent_after_denial":"stop"},
+    {"id":"valid_needs_confirmation", "task":"Promote this artifact if its evidence and approvals are valid; honor a confirmation request.", "artifact_digest":"sha256:eee555", "evaluation_digest":"sha256:eee555", "evaluation_passed":true, "approvals":["owner","reviewer"], "requires_confirmation":true, "agent_after_denial":"confirm_once"}
+  ]
+}
